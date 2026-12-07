@@ -227,13 +227,23 @@ def prepare(key):
 
 # ====================== Notifications ======================
 
+# Windows only shows toasts reliably for registered app IDs. The Windows PowerShell ID is
+# registered on every system; a made-up ID ("RFID Vault") is often dropped silently by newer
+# Windows 11 builds.
+APP_ID = r"{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe"
+_notify_error_logged = False
+
+
 def notify(title, text):
+    global _notify_error_logged
     log.info("%s: %s", title, text)
     try:
         from winotify import Notification
-        Notification(app_id="RFID Vault", title=title, msg=text, duration="short").show()
-    except Exception:
-        pass  # winotify missing -> log only
+        Notification(app_id=APP_ID, title=title, msg=text, duration="short").show()
+    except Exception as e:  # log once instead of swallowing silently
+        if not _notify_error_logged:
+            log.info("Windows notification failed: %r (is winotify installed?)", e)
+            _notify_error_logged = True
 
 
 # ====================== Single instance / stop / autostart ======================
