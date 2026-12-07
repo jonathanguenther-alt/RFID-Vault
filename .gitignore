@@ -1,0 +1,7 @@
+# Never upload the key, the encrypted vault or the log
+vault.key
+*.vault
+*.vault.tmp
+vault.log*
+stop.flag
+__pycache__/
