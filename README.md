@@ -4,7 +4,7 @@ Open and lock a folder on your Windows desktop with an RFID card. An Arduino Uno
 
 When locked, the folder **"RFID Vault"** only exists as the encrypted file `RFID Vault.vault`. Hold your card to the reader and the folder appears; hold it again and it is encrypted and gone.
 
-The 3D-printed enclosure for this project is on MakerWorld: *(link coming soon)*
+The 3D-printed enclosure for this project is on MakerWorld: https://makerworld.com/de/models/3559008-rfid-case-vault-arduino-uno-r3#profileId-4072754
 
 ## Repository layout
 
