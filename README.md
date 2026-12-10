@@ -13,6 +13,8 @@ arduino/rfid_vault/rfid_vault.ino           main sketch: reads the card, talks t
 arduino/rfid_write_key/rfid_write_key.ino   helper sketch: writes your access key to a card
 software/rfid_vault.py                      PC script (Windows)
 software/*.bat                              double-click helpers for start, stop and autostart
+RFID_Gehaeuse.3mf                           3D-printed enclosure
+RFID_Stand.3mf / RFID_Stand.stl             desk stand, holds the enclosure at 62.5°
 ```
 
 | File | Purpose |
@@ -35,6 +37,14 @@ Created next to `rfid_vault.py` while running (excluded by `.gitignore`):
 - RC522 RFID reader + MIFARE Classic 1K card or tag
 - 16x2 character LCD (HD44780, parallel – no I2C backpack needed) + 10 kΩ potentiometer for contrast + 220 Ω resistor for the backlight
 - breadboard and jumper wires
+
+## Desk stand
+
+`RFID_Stand.3mf` holds the enclosure at 62.5° on a desk. Two mushroom pegs engage the keyholes in the back panel: set the enclosure onto the pegs about 9 mm above its final position and slide it down until its bottom edge sits on the two support hooks with their front lip. It can only be removed by lifting it again, so pressing a card against the reader cannot knock it out. The cable runs freely through the opening at the bottom and out the back between the rails.
+
+- Stick rubber bumpers into the four recesses (Ø 10.5 × 1 mm) – without them the light stand slides on a smooth desk.
+- Print it upright, as it stands. Supports are only needed under the two pegs.
+- For stronger pegs, use 4 walls and 100 % infill on them with a modifier: the layer lines run across the load there.
 
 ## Wiring
 
